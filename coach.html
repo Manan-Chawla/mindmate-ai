@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Wellness Coach & Planner - MindMate AI</title>
+  
+  <!-- CSS CDNs -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
+  <link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Background Glows -->
+  <div class="bg-glow bg-glow-1"></div>
+  <div class="bg-glow bg-glow-2"></div>
+
+  <!-- Sticky Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark navbar-glass fixed-top no-print">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">
+        <i class="fas fa-brain text-success me-2"></i>MindMate <span>AI</span>
+      </a>
+      <button class="navbar-dark navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto gap-2">
+          <li class="nav-item">
+            <a class="nav-link" href="index.html">Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="dashboard.html">Dashboard</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="analytics.html">Analytics</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link active" href="coach.html">AI Coach</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Container -->
+  <main class="container pt-5 mt-5 pb-5">
+    
+    <!-- Title Area (hidden when printing) -->
+    <div class="mb-4 no-print" data-aos="fade-down">
+      <h1 class="h2 text-dark mb-1">AI Wellness Coach & Daily Planner</h1>
+      <p class="text-muted mb-0">Consult your wellness companion or construct a structured study routine optimized to prevent burnout.</p>
+    </div>
+
+    <!-- Nav Tabs for dual functionality (hidden when printing) -->
+    <ul class="nav nav-tabs border-secondary border-opacity-25 mb-4 no-print" id="coachTabs" role="tablist" data-aos="fade-down">
+      <li class="nav-item" role="presentation">
+        <button class="nav-link active" id="chat-tab" data-bs-toggle="tab" data-bs-target="#chat-pane" type="button" role="tab" aria-controls="chat-pane" aria-selected="true">
+          <i class="fas fa-comments me-2"></i>AI Wellness Coach Chat
+        </button>
+      </li>
+      <li class="nav-item" role="presentation">
+        <button class="nav-link" id="plan-tab" data-bs-toggle="tab" data-bs-target="#plan-pane" type="button" role="tab" aria-controls="plan-pane" aria-selected="false">
+          <i class="fas fa-calendar-check me-2"></i>Personalized Wellness Plan
+        </button>
+      </li>
+    </ul>
+
+    <!-- Tab Contents -->
+    <div class="tab-content" id="coachTabsContent">
+      
+      <!-- TAB 1: AI Wellness Coach Chat (hidden when printing) -->
+      <div class="tab-pane fade show active no-print" id="chat-pane" role="tabpanel" aria-labelledby="chat-tab">
+        <div class="row g-4">
+          <div class="col-lg-8" data-aos="fade-right">
+            <div class="glass-card chat-container">
+              <!-- Chat Logs -->
+              <div id="chatMessages" class="chat-messages">
+                <div class="chat-message assistant">
+                  Hello! I am MindMate AI, your wellness companion. Managing preparation for exams like JEE, NEET, Board exams, or UPSC is a marathon. How are you holding up today? Tell me if you feel stressed, failed a mock test, or can't concentrate.
+                </div>
+              </div>
+              
+              <!-- Recommendations / Pills -->
+              <div class="chat-suggestions border-top border-secondary border-opacity-25">
+                <button class="chat-suggestion-btn">I am worried about my NEET exam</button>
+                <button class="chat-suggestion-btn">I failed my mock test</button>
+                <button class="chat-suggestion-btn">I cannot concentrate while studying</button>
+                <button class="chat-suggestion-btn">Need ideas for study breaks</button>
+              </div>
+
+              <!-- Message Inputs -->
+              <div class="p-3 border-top border-secondary border-opacity-25 d-flex gap-2">
+                <input type="text" id="chatInput" class="form-control form-glass" placeholder="Type your concerns here..." style="font-size: 0.95rem;">
+                <button id="sendChatBtn" class="btn btn-primary-neon px-4"><i class="fas fa-paper-plane"></i></button>
+              </div>
+            </div>
+          </div>
+          
+          <div class="col-lg-4" data-aos="fade-left">
+            <div class="glass-card">
+              <h5><i class="fas fa-circle-question text-success me-2"></i>Coaching FAQ</h5>
+              <div class="mt-3 small text-muted d-flex flex-column gap-3">
+                <div>
+                  <h6 class="text-dark mb-1">How does the coach support me?</h6>
+                  <span>It suggests stress relief breaks, custom breathing exercises, cognitive framing to handle low marks, and productivity pacing adjustments.</span>
+                </div>
+                <div>
+                  <h6 class="text-dark mb-1">Is this private?</h6>
+                  <span>Absolutely. All messages stay in your browser and go directly to Google's official Gemini endpoint. No central database logging is used.</span>
+                </div>
+                <hr class="border-secondary my-1">
+                <span class="text-muted" style="font-size: 0.75rem;">Disclaimer: MindMate AI offers coaching recommendations only and does not diagnose or replace clinical medical advice.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: Personalized Wellness Plan Generator -->
+      <div class="tab-pane fade" id="plan-pane" role="tabpanel" aria-labelledby="plan-tab">
+        <div class="row g-4">
+          
+          <!-- Generator Input Form (hidden when printing) -->
+          <div class="col-lg-4 no-print" data-aos="fade-right">
+            <div class="glass-card">
+              <h4 class="mb-4"><i class="fas fa-sliders text-success me-2"></i>Routine Inputs</h4>
+              
+              <div class="mb-3">
+                <label for="planExamType" class="form-label text-muted small">Target Competitive Exam</label>
+                <select id="planExamType" class="form-select form-glass">
+                  <option value="JEE">JEE (Engineering)</option>
+                  <option value="NEET">NEET (Medical)</option>
+                  <option value="UPSC">UPSC (Civil Services)</option>
+                  <option value="CAT">CAT (Management)</option>
+                  <option value="GATE">GATE (Engineering PG)</option>
+                  <option value="CUET">CUET (Undergraduate)</option>
+                  <option value="Board Exams">Board Examinations</option>
+                </select>
+              </div>
+
+              <div class="mb-3">
+                <label for="planStudyHours" class="form-label text-muted small">Planned Daily Study Hours</label>
+                <input type="number" id="planStudyHours" class="form-control form-glass" min="2" max="16" value="8">
+              </div>
+
+              <div class="mb-3">
+                <label for="planSleepHours" class="form-label text-muted small">Planned Sleeping Hours</label>
+                <input type="number" id="planSleepHours" class="form-control form-glass" min="4" max="10" value="8">
+              </div>
+
+              <div class="mb-3">
+                <label for="planMood" class="form-label text-muted small">Current Average Mood</label>
+                <select id="planMood" class="form-select form-glass">
+                  <option value="Happy">Happy</option>
+                  <option value="Good">Good</option>
+                  <option value="Neutral" selected>Neutral</option>
+                  <option value="Sad">Sad</option>
+                  <option value="Stressed">Stressed</option>
+                  <option value="Anxious">Anxious</option>
+                </select>
+              </div>
+
+              <div class="mb-4">
+                <label for="planStress" class="form-label text-muted small">Current Stress Rating (1-10)</label>
+                <input type="range" class="form-range" min="1" max="10" value="5" id="planStress" oninput="this.nextElementSibling.value = this.value">
+                <output class="text-success fw-bold d-block text-center">5</output>
+              </div>
+
+              <button id="generatePlanBtn" class="btn btn-primary-neon w-100 d-flex justify-content-center align-items-center gap-2">
+                <span id="planSpinner" class="spinner-border spinner-border-sm d-none" role="status"></span>
+                <span id="planBtnText">Generate Personalized Plan</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Printable Plan Results Column -->
+          <div class="col-lg-8" data-aos="fade-left">
+            
+            <!-- Result container starts hidden (d-none) -->
+            <div id="planResultContainer" class="d-none">
+              
+              <!-- PDF printing header layout -->
+              <div class="print-only d-none mb-4">
+                <h2 class="text-center font-title mb-1">MINDMATE AI WELLNESS ROADMAP</h2>
+                <p class="text-center text-muted small">Personalized Daily Schedule & Routine</p>
+                <hr>
+              </div>
+
+              <div class="d-flex justify-content-between align-items-center mb-4 no-print">
+                <h4 class="m-0 text-success"><i class="fas fa-sparkles me-2"></i>Your Custom Roadmap</h4>
+                <button id="exportPlanPdfBtn" class="btn btn-outline-neon py-2 px-3"><i class="fas fa-file-pdf me-2"></i>Export as PDF</button>
+              </div>
+
+              <!-- Roadmap Grid -->
+              <div class="row g-3">
+                
+                <!-- Morning Routine -->
+                <div class="col-md-6">
+                  <div class="glass-card">
+                    <h5 class="text-success"><i class="fas fa-sun me-2"></i>Morning Routine</h5>
+                    <p id="planMorning" class="text-muted small mb-0">-</p>
+                  </div>
+                </div>
+
+                <!-- Study Schedule -->
+                <div class="col-md-6">
+                  <div class="glass-card">
+                    <h5 class="text-success"><i class="fas fa-book me-2"></i>Study Plan</h5>
+                    <p id="planStudy" class="text-muted small mb-0">-</p>
+                  </div>
+                </div>
+
+                <!-- Break Details -->
+                <div class="col-md-6">
+                  <div class="glass-card">
+                    <h5 class="text-success"><i class="fas fa-mug-hot me-2"></i>Break Schedule</h5>
+                    <p id="planBreak" class="text-muted small mb-0">-</p>
+                  </div>
+                </div>
+
+                <!-- Exercise Block -->
+                <div class="col-md-6">
+                  <div class="glass-card">
+                    <h5 class="text-success"><i class="fas fa-dumbbell me-2"></i>Exercise Suggestions</h5>
+                    <p id="planExercise" class="text-muted small mb-0">-</p>
+                  </div>
+                </div>
+
+                <!-- Mindfulness activity -->
+                <div class="col-md-6">
+                  <div class="glass-card">
+                    <h5 class="text-success"><i class="fas fa-spa me-2"></i>Mindfulness Activities</h5>
+                    <p id="planMindfulness" class="text-muted small mb-0">-</p>
+                  </div>
+                </div>
+
+                <!-- Night reflection -->
+                <div class="col-md-6">
+                  <div class="glass-card">
+                    <h5 class="text-success"><i class="fas fa-moon me-2"></i>Night Routine</h5>
+                    <p id="planNight" class="text-muted small mb-0">-</p>
+                  </div>
+                </div>
+
+              </div>
+
+            </div>
+
+            <!-- Empty Plan placeholder card (hidden when printing) -->
+            <div id="planPlaceholderCard" class="glass-card text-center py-5 no-print">
+              <div class="fs-1 text-success mb-3"><i class="fas fa-calendar-plus"></i></div>
+              <h5>No Plan Generated Yet</h5>
+              <p class="text-muted small max-width-400 mx-auto mt-2">Adjust the sliders on the left and click generate. Gemini will build your custom study-wellness roadmap.</p>
+            </div>
+
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+
+  </main>
+
+  <!-- Footer (hidden when printing) -->
+  <footer class="border-top border-secondary py-5 text-center mt-5 no-print">
+    <div class="container">
+      <p class="mb-2 text-dark"><i class="fas fa-brain text-success me-2"></i>MindMate AI</p>
+      <p class="text-muted small mb-0">&copy; 2026 MindMate AI. Built for student mental resilience. Static application powered by Google Gemini API.</p>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+  
+  <!-- App Modules -->
+  <script src="js/app.js"></script>
+  <script src="js/gemini.js"></script>
+  <script src="js/burnout.js"></script>
+  <script src="js/wellness.js"></script>
+
+  <!-- Local Script for Chat Interaction -->
+  <script>
+    AOS.init({ duration: 800, once: true });
+
+    let chatHistory = [];
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const chatInput = document.getElementById('chatInput');
+      const sendBtn = document.getElementById('sendChatBtn');
+      const chatMessages = document.getElementById('chatMessages');
+      const suggestions = document.querySelectorAll('.chat-suggestion-btn');
+      
+      // Auto-focus input on tab click
+      const chatTab = document.getElementById('chat-tab');
+      if (chatTab) {
+        chatTab.addEventListener('shown.bs.tab', () => {
+          if (chatInput) chatInput.focus();
+        });
+      }
+
+      // Append bubble UI
+      function appendBubble(text, role) {
+        const bubble = document.createElement('div');
+        bubble.className = `chat-message ${role}`;
+        
+        // Render simple paragraphs / formatting from Gemini text responses
+        bubble.innerHTML = text.replace(/\n/g, '<br>');
+        
+        chatMessages.appendChild(bubble);
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+      }
+
+      // Append typing bubble
+      function appendTypingIndicator() {
+        const indicator = document.createElement('div');
+        indicator.className = 'chat-message assistant';
+        indicator.id = 'chatTypingIndicator';
+        indicator.innerHTML = `
+          <div class="typing-indicator">
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+        `;
+        chatMessages.appendChild(indicator);
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+        return indicator;
+      }
+
+      // Send Message handler
+      async function handleSendMessage() {
+        const text = chatInput.value.trim();
+        if (!text) return;
+        
+        // Append user bubble
+        appendBubble(text, 'user');
+        chatInput.value = "";
+        
+        // Append loader
+        const typingEl = appendTypingIndicator();
+        
+        try {
+          const response = await sendCoachMessage(chatHistory, text, appState.apiKey);
+          typingEl.remove();
+          appendBubble(response, 'assistant');
+          
+          // Save history
+          chatHistory.push({ role: 'user', text: text });
+          chatHistory.push({ role: 'assistant', text: response });
+        } catch (err) {
+          typingEl.remove();
+          appendBubble("I ran into an issue connecting to Gemini. Please check your internet connection or enter an API key in settings.", 'assistant');
+        }
+      }
+
+      if (sendBtn) {
+        sendBtn.addEventListener('click', handleSendMessage);
+      }
+      if (chatInput) {
+        chatInput.addEventListener('keypress', (e) => {
+          if (e.key === 'Enter') handleSendMessage();
+        });
+      }
+
+      // Click suggestion pills
+      suggestions.forEach(btn => {
+        btn.addEventListener('click', () => {
+          chatInput.value = btn.innerText;
+          handleSendMessage();
+        });
+      });
+      
+      // Override wellness plan render to hide placeholder card
+      const originalRender = window.renderWellnessPlan;
+      window.renderWellnessPlan = function(plan) {
+        const placeholder = document.getElementById('planPlaceholderCard');
+        if (placeholder) placeholder.classList.add('d-none');
+        
+        if (originalRender) {
+          originalRender(plan);
+        }
+      };
+    });
+  </script>
+</body>
+</html>

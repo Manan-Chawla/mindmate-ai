@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Progress Analytics - MindMate AI</title>
+  
+  <!-- CSS CDNs -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
+  <link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Background Glows -->
+  <div class="bg-glow bg-glow-1"></div>
+  <div class="bg-glow bg-glow-2"></div>
+
+  <!-- Sticky Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark navbar-glass fixed-top">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">
+        <i class="fas fa-brain text-success me-2"></i>MindMate <span>AI</span>
+      </a>
+      <button class="navbar-dark navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto gap-2">
+          <li class="nav-item">
+            <a class="nav-link" href="index.html">Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="dashboard.html">Dashboard</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link active" href="analytics.html">Analytics</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="coach.html">AI Coach</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Analytics Layout -->
+  <main class="container pt-5 mt-5 pb-5">
+    
+    <div class="mb-5" data-aos="fade-down">
+      <h1 class="h2 text-dark mb-1">Your Stress & Performance Trends</h1>
+      <p class="text-muted mb-0">Visualize mental wellness indicators correlated with focus cycles over the last 7 days.</p>
+    </div>
+
+    <!-- Charts Grid -->
+    <div class="row g-4">
+      
+      <!-- Chart 1: Weekly Mood Trend -->
+      <div class="col-lg-6" data-aos="fade-up" data-aos-delay="100">
+        <div class="glass-card">
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <h5 class="mb-0"><i class="fas fa-face-smile text-success me-2"></i>Weekly Mood Trend</h5>
+            <span class="badge bg-success bg-opacity-10 text-success border border-success border-opacity-25">1-5 Rating</span>
+          </div>
+          <div class="position-relative" style="height: 300px; width: 100%;">
+            <canvas id="moodChartCanvas"></canvas>
+          </div>
+          <p class="text-muted small mt-3 mb-0">Values close to 5 indicate Happy/Good states. Higher points mean lower emotional anxiety.</p>
+        </div>
+      </div>
+
+      <!-- Chart 2: Stress & Burnout Levels -->
+      <div class="col-lg-6" data-aos="fade-up" data-aos-delay="200">
+        <div class="glass-card">
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <h5 class="mb-0"><i class="fas fa-heart-pulse text-success me-2"></i>Stress Level & Burnout Risk</h5>
+            <span class="badge bg-danger bg-opacity-10 text-danger border border-danger border-opacity-25">Correlation Index</span>
+          </div>
+          <div class="position-relative" style="height: 300px; width: 100%;">
+            <canvas id="stressBurnoutChartCanvas"></canvas>
+          </div>
+          <p class="text-muted small mt-3 mb-0">Compares daily stress ratings (yellow, left axis) with overall calculated burnout risk percentage (red, right axis).</p>
+        </div>
+      </div>
+
+      <!-- Chart 3: Focus Duration -->
+      <div class="col-lg-6" data-aos="fade-up" data-aos-delay="100">
+        <div class="glass-card">
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <h5 class="mb-0"><i class="fas fa-hourglass-half text-success me-2"></i>Daily Study Volume</h5>
+            <span class="badge bg-info bg-opacity-10 text-info border border-info border-opacity-25">Focus Mins</span>
+          </div>
+          <div class="position-relative" style="height: 300px; width: 100%;">
+            <canvas id="focusChartCanvas"></canvas>
+          </div>
+          <p class="text-muted small mt-3 mb-0">Total duration of Pomodoro study blocks completed on each day (excluding breaks).</p>
+        </div>
+      </div>
+
+      <!-- Chart 4: Wellness Index Growth -->
+      <div class="col-lg-6" data-aos="fade-up" data-aos-delay="200">
+        <div class="glass-card">
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <h5 class="mb-0"><i class="fas fa-chart-line text-success me-2"></i>Wellness Score Growth</h5>
+            <span class="badge bg-success bg-opacity-10 text-success border border-success border-opacity-25">0-100 score</span>
+          </div>
+          <div class="position-relative" style="height: 300px; width: 100%;">
+            <canvas id="wellnessChartCanvas"></canvas>
+          </div>
+          <p class="text-muted small mt-3 mb-0">Overall mental wellness health index, reflecting integrated ratings of mood, focus balance, and sleep logs.</p>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Insights Card -->
+    <div class="row mt-4" data-aos="fade-up">
+      <div class="col-12">
+        <div class="glass-card border-success">
+          <h4><i class="fas fa-lightbulb text-success me-2"></i>Mental Health Analysis Tips</h4>
+          <p class="text-muted mb-0">
+            For ideal cognitive retention, target a **Wellness Index above 75**. If your **Burnout Risk exceeds 50%**, schedule an active rest block. Notice if days with low sleep targets correlate with increased stress levels; adjusting sleep target values to 7-8 hours in Settings is one of the quickest ways to bring stress levels down.
+          </p>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-top border-secondary py-5 text-center mt-5 no-print">
+    <div class="container">
+      <p class="mb-2 text-dark"><i class="fas fa-brain text-success me-2"></i>MindMate AI</p>
+      <p class="text-muted small mb-0">&copy; 2026 MindMate AI. Built for student mental resilience. Static application powered by Google Gemini API.</p>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  
+  <!-- State Manager -->
+  <script src="js/app.js"></script>
+  <script src="js/analytics.js"></script>
+  <script>
+    AOS.init({ duration: 800, once: true });
+  </script>
+</body>
+</html>

@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MindMate AI - Student Exam Wellness Companion</title>
+  <meta name="description" content="Manage study stress, track daily mood, detect burnout, and study efficiently with AI-powered wellness insights. Built for competitive exams.">
+  
+  <!-- CSS CDNs -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
+  <link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Background Glows -->
+  <div class="bg-glow bg-glow-1"></div>
+  <div class="bg-glow bg-glow-2"></div>
+
+  <!-- Sticky Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark navbar-glass fixed-top">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">
+        <i class="fas fa-brain text-success me-2"></i>MindMate <span>AI</span>
+      </a>
+      <button class="navbar-dark navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto gap-2">
+          <li class="nav-item">
+            <a class="nav-link active" href="index.html">Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="dashboard.html">Dashboard</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="analytics.html">Analytics</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="coach.html">AI Coach</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <header class="container pt-5 mt-5">
+    <div class="row align-items-center justify-content-between min-vh-100 py-5">
+      <div class="col-lg-6 mb-5 mb-lg-0" data-aos="fade-right">
+        <div class="badge bg-success-subtle text-success border border-success-subtle px-3 py-2 rounded-pill mb-4">
+          <i class="fas fa-sparkles me-2"></i>100% Client-Side AI Companion
+        </div>
+        <h1 class="hero-title mb-4">
+          Track.<br>
+          Reflect.<br>
+          <span>Grow.</span>
+        </h1>
+        <p class="hero-subtitle mb-5">
+          Your AI Wellness Companion During Exam Stress. Monitor mood levels, reflect via deep sentiment journals, log focus blocks, and prevent academic burnout.
+        </p>
+        <div class="d-flex flex-wrap gap-3">
+          <a href="dashboard.html" class="btn btn-primary-neon px-4 py-3">
+            <i class="fas fa-arrow-right me-2"></i>Get Started
+          </a>
+          <a href="dashboard.html" class="btn btn-outline-neon px-4 py-3">
+            <i class="fas fa-gauge me-2"></i>View Dashboard
+          </a>
+        </div>
+      </div>
+      <div class="col-lg-5 position-relative" data-aos="fade-left">
+        <!-- Floating Visual Card Element simulating Dashboard Preview -->
+        <div class="glass-card p-4 position-relative overflow-hidden" style="border-color: rgba(100, 255, 218, 0.25);">
+          <div class="d-flex justify-content-between align-items-center mb-4 border-bottom border-secondary pb-3">
+            <h5 class="m-0"><i class="fas fa-circle-dot text-success me-2"></i>Wellness Tracker</h5>
+            <span class="badge bg-dark border border-success text-success">Healthy</span>
+          </div>
+          <div class="text-center my-4">
+            <div class="progress-ring-container">
+              <svg class="progress-ring" width="160" height="160">
+                <circle class="progress-ring__circle" stroke="#00E676" stroke-width="8" fill="transparent" r="70" cx="80" cy="80" style="stroke-dashoffset: 88; stroke-dasharray: 440;"/>
+              </svg>
+              <div class="progress-ring-text">
+                <div class="progress-ring-score">82</div>
+                <div class="progress-ring-label text-success">Wellness Score</div>
+              </div>
+            </div>
+          </div>
+          <div class="row text-center mt-4">
+            <div class="col-6 border-end border-secondary">
+              <span class="d-block text-muted small">FOCUS SESSIONS</span>
+              <span class="fs-5 fw-bold text-dark">12 completed</span>
+            </div>
+            <div class="col-6">
+              <span class="d-block text-muted small">BURNOUT RISK</span>
+              <span class="fs-5 fw-bold text-success">Low Risk</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Features Section -->
+  <section class="container py-5 my-5">
+    <div class="text-center mb-5" data-aos="fade-up">
+      <h2 class="fs-1">Optimize Your Performance</h2>
+      <p class="text-muted max-width-600 mx-auto">MindMate AI provides mental resilience tools specifically tuned for the unique challenges of competitive exams.</p>
+    </div>
+    <div class="row g-4">
+      <!-- Feature 1 -->
+      <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="100">
+        <div class="glass-card">
+          <div class="text-success fs-3 mb-3"><i class="fas fa-face-smile"></i></div>
+          <h4>Mood Tracking</h4>
+          <p class="text-muted small">Log your daily emotional states with a single click to monitor trends and streaks.</p>
+        </div>
+      </div>
+      <!-- Feature 2 -->
+      <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="200">
+        <div class="glass-card">
+          <div class="text-success fs-3 mb-3"><i class="fas fa-pen-fancy"></i></div>
+          <h4>AI Reflection Journal</h4>
+          <p class="text-muted small">Enter your thoughts and let Gemini detect anxiety levels, emotional triggers, and personalized coping strategies.</p>
+        </div>
+      </div>
+      <!-- Feature 3 -->
+      <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="300">
+        <div class="glass-card">
+          <div class="text-success fs-3 mb-3"><i class="fas fa-heart-pulse"></i></div>
+          <h4>Burnout Detection</h4>
+          <p class="text-muted small">Local smart metrics analyze focus loads and mood averages to flags early signs of stress burnout.</p>
+        </div>
+      </div>
+      <!-- Feature 4 -->
+      <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="400">
+        <div class="glass-card">
+          <div class="text-success fs-3 mb-3"><i class="fas fa-comments"></i></div>
+          <h4>AI Wellness Coach</h4>
+          <p class="text-muted small">A ChatGPT-like supportive advisor to help handle exam pressure, bad grades, or low study motivation.</p>
+        </div>
+      </div>
+      <!-- Feature 5 -->
+      <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="100">
+        <div class="glass-card">
+          <div class="text-success fs-3 mb-3"><i class="fas fa-hourglass-half"></i></div>
+          <h4>Focus Timer</h4>
+          <p class="text-muted small">Optimize study blocks using customizable Pomodoro cycles with canvas-ring animations and audio chime signals.</p>
+        </div>
+      </div>
+      <!-- Feature 6 -->
+      <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="200">
+        <div class="glass-card">
+          <div class="text-success fs-3 mb-3"><i class="fas fa-chart-line"></i></div>
+          <h4>Analytics Dashboard</h4>
+          <p class="text-muted small">Keep track of your growth history with high-performance charts plotting mood metrics and study blocks.</p>
+        </div>
+      </div>
+      <!-- Feature 7 -->
+      <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="300">
+        <div class="glass-card">
+          <div class="text-success fs-3 mb-3"><i class="fas fa-circle-check"></i></div>
+          <h4>Wellness Score</h4>
+          <p class="text-muted small">A composite healthy-living index based on rest hours, study blocks, and emotional states.</p>
+        </div>
+      </div>
+      <!-- Feature 8 -->
+      <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="400">
+        <div class="glass-card">
+          <div class="text-success fs-3 mb-3"><i class="fas fa-calendar-alt"></i></div>
+          <h4>Wellness Plans</h4>
+          <p class="text-muted small">Generate detailed, tailored exam preparation timetables with integrated workout and mindfulness blocks.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why MindMate Section -->
+  <section class="container py-5 my-5 border-top border-secondary-subtle">
+    <div class="row align-items-center justify-content-between py-5">
+      <div class="col-lg-5 mb-5 mb-lg-0" data-aos="fade-right">
+        <h2 class="fs-1 mb-4">Exam Prep is a Marathon, Not a Sprint</h2>
+        <p class="text-muted mb-4">
+          Students studying for tests like JEE, NEET, UPSC, and CAT face extreme pressures:
+        </p>
+        <ul class="list-unstyled d-flex flex-column gap-3 mb-0">
+          <li class="d-flex align-items-center gap-3 text-dark">
+            <i class="fas fa-triangle-exclamation text-danger fs-5"></i>
+            <span><strong>Anxiety & Stress:</strong> Mock tests and constant scores build study fear.</span>
+          </li>
+          <li class="d-flex align-items-center gap-3 text-dark">
+            <i class="fas fa-battery-empty text-warning fs-5"></i>
+            <span><strong>Burnout:</strong> Pushing for 12+ hours straight reduces cognitive recall.</span>
+          </li>
+          <li class="d-flex align-items-center gap-3 text-dark">
+            <i class="fas fa-circle-question text-info fs-5"></i>
+            <span><strong>Self-Doubt:</strong> Syllabus backlogs make students feel falling behind.</span>
+          </li>
+        </ul>
+      </div>
+      <div class="col-lg-6" data-aos="fade-left">
+        <div class="glass-card border-success p-4">
+          <h4 class="text-success mb-3"><i class="fas fa-shield-heart me-2"></i>How MindMate Helps You Succeed</h4>
+          <p class="text-muted">
+            MindMate AI balances productivity with emotional resilience. By using client-side AI analysis, you get private feedback on how to scale back studies when stress increases, adjust sleeping blocks, and build long-term retention through balanced intervals.
+          </p>
+          <hr class="border-secondary my-4">
+          <div class="d-flex gap-3">
+            <div class="p-3 bg-dark border border-secondary rounded text-center flex-grow-1">
+              <span class="d-block fs-3 fw-bold text-success">82%</span>
+              <span class="text-muted small">Average Wellness Rise</span>
+            </div>
+            <div class="p-3 bg-dark border border-secondary rounded text-center flex-grow-1">
+              <span class="d-block fs-3 fw-bold text-success">3.5x</span>
+              <span class="text-muted small">Study focus retention</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="border-top border-secondary py-5 text-center mt-5 bg-dark-subtle no-print">
+    <div class="container">
+      <p class="mb-2 text-dark"><i class="fas fa-brain text-success me-2"></i>MindMate AI</p>
+      <p class="text-muted small mb-0">&copy; 2026 MindMate AI. Built for student mental resilience. Static application powered by Google Gemini API.</p>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    AOS.init({
+      duration: 800,
+      once: true
+    });
+  </script>
+</body>
+</html>

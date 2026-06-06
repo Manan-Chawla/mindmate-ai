@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Cockpit - MindMate AI</title>
+  
+  <!-- CSS CDNs -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
+  <link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Background Glows -->
+  <div class="bg-glow bg-glow-1"></div>
+  <div class="bg-glow bg-glow-2"></div>
+
+  <!-- Sticky Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark navbar-glass fixed-top">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">
+        <i class="fas fa-brain text-success me-2"></i>MindMate <span>AI</span>
+      </a>
+      <button class="navbar-dark navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto gap-2">
+          <li class="nav-item">
+            <a class="nav-link" href="index.html">Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link active" href="dashboard.html">Dashboard</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="analytics.html">Analytics</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="coach.html">AI Coach</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Dashboard Content Container -->
+  <main class="container pt-5 mt-5 pb-5">
+    
+    <!-- Top Action bar -->
+    <div class="d-flex flex-wrap justify-content-between align-items-center mb-5 gap-3" data-aos="fade-down">
+      <div>
+        <h1 class="h2 text-dark mb-1">Welcome back, Student</h1>
+        <p class="text-muted mb-0">Track your daily wellness metrics and keep study stress low.</p>
+      </div>
+      <div>
+        <button class="btn btn-outline-neon" data-bs-toggle="modal" data-bs-target="#settingsModal">
+          <i class="fas fa-cog me-2"></i>API Key & Settings
+        </button>
+      </div>
+    </div>
+
+    <!-- Main Statistics & Score Grid -->
+    <div class="row g-4 mb-4">
+      
+      <!-- Wellness Score Circle -->
+      <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="100">
+        <div class="glass-card text-center d-flex flex-column justify-content-center">
+          <h5 class="text-muted small mb-3">TODAY'S WELLNESS INDEX</h5>
+          <div class="progress-ring-container my-2">
+            <svg class="progress-ring" width="160" height="160">
+              <circle id="dashboardWellnessRing" class="progress-ring__circle" stroke="#00E676" stroke-width="8" fill="transparent" r="70" cx="80" cy="80"/>
+            </svg>
+            <div class="progress-ring-text">
+              <div id="dashboardWellnessScore" class="progress-ring-score">0</div>
+              <div id="dashboardWellnessLabel" class="progress-ring-label">HEALTHY</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Metrics Grid -->
+      <div class="col-md-6 col-lg-8" data-aos="fade-up" data-aos-delay="200">
+        <div class="glass-card">
+          <h5 class="text-muted small mb-4">DAILY PERFORMANCE LOGS</h5>
+          <div class="row g-4">
+            
+            <div class="col-6 col-sm-4 border-end border-secondary border-opacity-25">
+              <span class="dashboard-stat-label d-block mb-1">Focus Sessions</span>
+              <span id="dashboardFocusSessions" class="dashboard-stat-value">0</span>
+              <span class="text-muted d-block small">Completed today</span>
+            </div>
+            
+            <div class="col-6 col-sm-4 border-end-sm border-secondary border-opacity-25">
+              <span class="dashboard-stat-label d-block mb-1">Hours Studied</span>
+              <span id="dashboardStudyHours" class="dashboard-stat-value">0 Hrs</span>
+              <span class="text-muted d-block small">Aggregate time</span>
+            </div>
+            
+            <div class="col-6 col-sm-4 border-end border-secondary border-opacity-25">
+              <span class="dashboard-stat-label d-block mb-1">Burnout Risk</span>
+              <span id="dashboardBurnoutScore" class="dashboard-stat-value text-success">0%</span>
+              <span id="dashboardBurnoutCategory" class="d-block small text-success">Low Risk</span>
+            </div>
+
+            <div class="col-6 col-sm-4">
+              <span class="dashboard-stat-label d-block mb-1">Mood Logging Streak</span>
+              <span id="dashboardStreak" class="dashboard-stat-value text-success">0 Days</span>
+              <span class="text-muted d-block small">Consistency streak</span>
+            </div>
+            
+            <div class="col-6 col-sm-4">
+              <span class="dashboard-stat-label d-block mb-1">Current Mood</span>
+              <span id="dashboardCurrentMood" class="dashboard-stat-value text-primary fs-4">🙂 Neutral</span>
+              <span class="text-muted d-block small">Latest state</span>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Mood Selector Component -->
+    <div class="row g-4 mb-4" data-aos="fade-up">
+      <div class="col-12">
+        <div class="glass-card">
+          <h5 class="text-muted small mb-3">HOW ARE YOU FEELING TODAY?</h5>
+          <div class="mood-selector">
+            <div class="mood-btn" data-mood="Happy" data-score="5">
+              <span class="emoji">😀</span>
+              <span>Happy</span>
+            </div>
+            <div class="mood-btn" data-mood="Good" data-score="4">
+              <span class="emoji">🙂</span>
+              <span>Good</span>
+            </div>
+            <div class="mood-btn" data-mood="Neutral" data-score="3">
+              <span class="emoji">😐</span>
+              <span>Neutral</span>
+            </div>
+            <div class="mood-btn" data-mood="Sad" data-score="2">
+              <span class="emoji">😔</span>
+              <span>Sad</span>
+            </div>
+            <div class="mood-btn" data-mood="Stressed" data-score="1">
+              <span class="emoji">😫</span>
+              <span>Stressed</span>
+            </div>
+            <div class="mood-btn" data-mood="Anxious" data-score="1">
+              <span class="emoji">😰</span>
+              <span>Anxious</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Burnout Warning Banner (Dynamic) -->
+    <div id="dashboardBurnoutAlertCard" class="card burnout-alert p-3 mb-4 d-none" data-aos="zoom-in">
+      <div class="d-flex align-items-start gap-3">
+        <div class="fs-4 text-danger"><i class="fas fa-circle-exclamation"></i></div>
+        <div>
+          <h5 id="burnoutAlertTitle" class="burnout-alert-header mb-1">Burnout Risk Alert</h5>
+          <p id="burnoutAlertDescription" class="small text-muted mb-2">We detected excessive focus logs combined with high stress marks.</p>
+          <ul id="burnoutAlertRecommendations" class="list-unstyled mb-0 d-flex flex-column gap-1">
+            <!-- recommendations populate here -->
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Core Interactive Panels: Journal and Timer -->
+    <div class="row g-4 mb-4">
+      
+      <!-- AI Reflection Journal -->
+      <div class="col-lg-6" data-aos="fade-right">
+        <div class="glass-card d-flex flex-column justify-content-between h-100">
+          <div>
+            <h4 class="mb-2"><i class="fas fa-pen-nib text-success me-2"></i>AI Reflection Journal</h4>
+            <p class="text-muted small mb-4">Write down your study worries, doubts, or wins. Gemini will analyze stress triggers and compile custom mental workflows.</p>
+            <textarea id="journalInput" class="form-control form-glass mb-3" rows="6" placeholder="I am feeling overwhelmed with chemistry preparation and worried about this weekend's mock exam..."></textarea>
+          </div>
+          <div>
+            <button id="analyzeJournalBtn" class="btn btn-primary-neon w-100 d-flex justify-content-center align-items-center gap-2">
+              <span id="journalSpinner" class="spinner-border spinner-border-sm d-none" role="status"></span>
+              <span id="journalBtnText">Analyze Reflection</span>
+            </button>
+          </div>
+
+          <!-- Journal AI Analysis Results Drawer -->
+          <div id="journalResultContainer" class="mt-4 border-top border-secondary border-opacity-25 pt-3 d-none">
+            <h5 class="mb-3 text-success"><i class="fas fa-sparkles me-2"></i>Gemini Analysis</h5>
+            <div class="row g-3">
+              <div class="col-6">
+                <span class="d-block text-muted small">EMOTIONAL STATE</span>
+                <span id="journalSentiment" class="fw-semibold text-dark">-</span>
+              </div>
+              <div class="col-6">
+                <span class="d-block text-muted small">STRESS LEVEL</span>
+                <span id="journalStress" class="fw-semibold">-</span>
+              </div>
+              <div class="col-12">
+                <span class="d-block text-muted small mb-1">STRESS TRIGGERS</span>
+                <div id="journalTriggers">
+                  <!-- Triggers dynamically injected -->
+                </div>
+              </div>
+              <div class="col-12" id="journalAchievementRow">
+                <span class="d-block text-muted small mb-1">NOTED EFFORT</span>
+                <p id="journalAchievement" class="small text-muted bg-success bg-opacity-10 border border-success border-opacity-25 p-2 rounded mb-0"></p>
+              </div>
+              <div class="col-12">
+                <span class="d-block text-muted small mb-1">COPING STRATEGIES</span>
+                <ul id="journalStrategies" class="list-unstyled mb-0">
+                  <!-- strategies populate here -->
+                </ul>
+              </div>
+              <div class="col-12">
+                <span class="d-block text-muted small">MOTIVATIONAL SUPPORT</span>
+                <p id="journalMotivation" class="small text-muted mb-0"></p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Advanced Focus Pomodoro Timer -->
+      <div class="col-lg-6" data-aos="fade-left">
+        <div class="glass-card timer-container d-flex flex-column justify-content-between h-100">
+          <div>
+            <h4 class="text-start mb-2"><i class="fas fa-hourglass-half text-success me-2"></i>Focus Timer</h4>
+            <p class="text-muted text-start small mb-4">Structure study durations. Complete consecutive intervals to earn badges and boost your wellness rating.</p>
+            
+            <div class="d-flex justify-content-center gap-2 mb-4">
+              <button class="timer-mode-btn active" data-study="25" data-break="5">25 / 5</button>
+              <button class="timer-mode-btn" data-study="50" data-break="10">50 / 10</button>
+              <button class="timer-mode-btn" data-study="90" data-break="20">90 / 20</button>
+            </div>
+
+            <!-- Timer Countdown circular wrapper -->
+            <div class="progress-ring-container my-4">
+              <svg class="progress-ring" width="160" height="160">
+                <circle class="progress-ring__circle" stroke="#64FFDA" stroke-width="8" fill="transparent" r="70" cx="80" cy="80"/>
+              </svg>
+              <div class="progress-ring-text">
+                <div id="timerStatusLabel" class="small text-muted mb-1 text-uppercase tracking-wider">Focus Session</div>
+                <div class="timer-display m-0">
+                  <span id="timerMinutes">25</span>:<span id="timerSeconds">00</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="d-flex gap-2">
+            <button id="timerStartBtn" class="btn btn-primary-neon flex-grow-1"><i class="fas fa-play me-2"></i>Start Session</button>
+            <button id="timerPauseBtn" class="btn btn-outline-neon flex-grow-1 d-none"><i class="fas fa-pause me-2"></i>Pause</button>
+            <button id="timerResetBtn" class="btn btn-outline-secondary border-secondary border-opacity-50 flex-grow-1"><i class="fas fa-arrows-rotate me-2"></i>Reset</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Gamification System & Badges -->
+    <div class="row g-4 mb-4" data-aos="fade-up">
+      <div class="col-12">
+        <div class="glass-card">
+          <h4 class="mb-4"><i class="fas fa-trophy text-success me-2"></i>Your Achievements & Badges</h4>
+          <div class="row row-cols-2 row-cols-sm-3 row-cols-md-5 g-3">
+            
+            <div class="col">
+              <div class="badge-card" id="achievement-consistency-champion">
+                <div class="badge-icon">🔥</div>
+                <span class="badge-title">7-Day Streak</span>
+                <small class="text-muted d-block" style="font-size: 0.65rem;">Log mood 7 days in row</small>
+              </div>
+            </div>
+
+            <div class="col">
+              <div class="badge-card" id="achievement-focus-novice">
+                <div class="badge-icon">⏱️</div>
+                <span class="badge-title">First Focus</span>
+                <small class="text-muted d-block" style="font-size: 0.65rem;">Complete 1 timer block</small>
+              </div>
+            </div>
+
+            <div class="col">
+              <div class="badge-card" id="achievement-focus-master">
+                <div class="badge-icon">🎓</div>
+                <span class="badge-title">Focus Master</span>
+                <small class="text-muted d-block" style="font-size: 0.65rem;">Complete 10 timer blocks</small>
+              </div>
+            </div>
+
+            <div class="col">
+              <div class="badge-card" id="achievement-journal-novice">
+                <div class="badge-icon">✍️</div>
+                <span class="badge-title">First Log</span>
+                <small class="text-muted d-block" style="font-size: 0.65rem;">Write 1 journal entry</small>
+              </div>
+            </div>
+
+            <div class="col">
+              <div class="badge-card" id="achievement-journal-master">
+                <div class="badge-icon">📖</div>
+                <span class="badge-title">Journal Master</span>
+                <small class="text-muted d-block" style="font-size: 0.65rem;">Write 5 journal entries</small>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Help & Emergency Care Support (No-medical claim disclaimer) -->
+    <div class="row g-4" data-aos="fade-up">
+      <div class="col-12">
+        <div class="glass-card">
+          <div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-3">
+            <h4 class="m-0"><i class="fas fa-life-ring text-success me-2"></i>Need Help? Relaxation Resources</h4>
+            <span class="badge bg-dark border border-secondary text-muted">Self-Guided Support</span>
+          </div>
+          
+          <div class="row g-4">
+            
+            <div class="col-md-4">
+              <div class="p-3 bg-dark bg-opacity-50 border border-secondary border-opacity-25 rounded h-100">
+                <h6 class="text-success"><i class="fas fa-wind me-2"></i>Box Breathing Exercise</h6>
+                <ol class="small text-muted ps-3 mb-0">
+                  <li>Inhale slowly for 4 seconds.</li>
+                  <li>Hold your breath for 4 seconds.</li>
+                  <li>Exhale smoothly for 4 seconds.</li>
+                  <li>Pause and hold empty for 4 seconds.</li>
+                  <li>Repeat this cycle 4 times.</li>
+                </ol>
+              </div>
+            </div>
+
+            <div class="col-md-4">
+              <div class="p-3 bg-dark bg-opacity-50 border border-secondary border-opacity-25 rounded h-100">
+                <h6 class="text-success"><i class="fas fa-yin-yang me-2"></i>Quick Relaxation Tips</h6>
+                <ul class="small text-muted ps-3 mb-0">
+                  <li>Stand up, stretch your arms, roll shoulders.</li>
+                  <li>Wash your face with cold water.</li>
+                  <li>Step away from all displays for 5 mins.</li>
+                  <li>Look out of a window at a distant point.</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="col-md-4">
+              <div class="p-3 bg-dark bg-opacity-50 border border-secondary border-opacity-25 rounded h-100">
+                <h6 class="text-success"><i class="fas fa-phone-alt me-2"></i>Student Assistance Helpline</h6>
+                <p class="small text-muted mb-2">If you are feeling excessive pressure, panic, or constant stress, talk to mentors or contact student support networks:</p>
+                <div class="fw-semibold small text-dark">Tele-MANAS (Govt Helpline): 14416</div>
+                <div class="text-muted" style="font-size: 0.7rem;">Disclaimer: MindMate AI offers coaching recommendations only and does not diagnose or replace clinical medical advice.</div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Global Settings & API Key Modal -->
+  <div class="modal fade" id="settingsModal" tabindex="-1" aria-labelledby="settingsModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content glass-card p-2">
+        <div class="modal-header border-0 pb-1">
+          <h5 class="modal-title" id="settingsModalLabel"><i class="fas fa-sliders text-success me-2"></i>Settings & Credentials</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body border-0">
+          
+          <div class="mb-3">
+            <label for="settingsApiKey" class="form-label text-muted small">Google Gemini API Key</label>
+            <input type="password" id="settingsApiKey" class="form-control form-glass" placeholder="AIzaSy...">
+            <div class="form-text text-muted" style="font-size: 0.7rem;">Leave empty to use built-in Smart Mock Preset templates. Keys are saved securely in LocalStorage.</div>
+          </div>
+
+          <div class="mb-3">
+            <label for="settingsExamType" class="form-label text-muted small">Target Competitive Exam</label>
+            <select id="settingsExamType" class="form-select form-glass">
+              <option value="JEE">JEE (Engineering)</option>
+              <option value="NEET">NEET (Medical)</option>
+              <option value="UPSC">UPSC (Civil Services)</option>
+              <option value="CAT">CAT (Management)</option>
+              <option value="GATE">GATE (Engineering PG)</option>
+              <option value="CUET">CUET (Undergraduate)</option>
+              <option value="Board Exams">Board Examinations</option>
+            </select>
+          </div>
+
+          <div class="row g-3">
+            <div class="col-6">
+              <label for="settingsTargetStudy" class="form-label text-muted small">Daily Study Goal (Hours)</label>
+              <input type="number" id="settingsTargetStudy" class="form-control form-glass" min="2" max="16" value="8">
+            </div>
+            <div class="col-6">
+              <label for="settingsTargetSleep" class="form-label text-muted small">Target Sleep (Hours)</label>
+              <input type="number" id="settingsTargetSleep" class="form-control form-glass" min="4" max="10" value="8">
+            </div>
+          </div>
+
+        </div>
+        <div class="modal-footer border-0 pt-2">
+          <button type="button" class="btn btn-outline-secondary border-0" data-bs-dismiss="modal">Cancel</button>
+          <button type="button" id="saveSettingsBtn" class="btn btn-primary-neon">Save Changes</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="border-top border-secondary py-5 text-center mt-5 no-print">
+    <div class="container">
+      <p class="mb-2 text-dark"><i class="fas fa-brain text-success me-2"></i>MindMate AI</p>
+      <p class="text-muted small mb-0">&copy; 2026 MindMate AI. Built for student mental resilience. Static application powered by Google Gemini API.</p>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+  
+  <!-- App Modules -->
+  <script src="js/app.js"></script>
+  <script src="js/gemini.js"></script>
+  <script src="js/burnout.js"></script>
+  <script src="js/wellness.js"></script>
+  <script src="js/mood.js"></script>
+  <script src="js/journal.js"></script>
+  <script src="js/timer.js"></script>
+
+  <script>
+    // Initialize animations
+    AOS.init({ duration: 800, once: true });
+    
+    // Unlock achievements dynamically in UI based on local state
+    function updateBadgeShelf() {
+      appState.achievements.forEach(ach => {
+        const card = document.getElementById(`achievement-${ach.id}`);
+        if (card) {
+          card.classList.add('unlocked');
+        }
+      });
+    }
+    
+    document.addEventListener('DOMContentLoaded', () => {
+      updateBadgeShelf();
+      window.addEventListener('mindmate-state-updated', updateBadgeShelf);
+    });
+  </script>
+</body>
+</html>
